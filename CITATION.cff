@@ -10,9 +10,9 @@ authors:
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 version: "v24.1.79"
-date-released: "TBD"
-doi: "TBD (Zenodo DOI of this archive)"
-repository-code: "TBD (URL of the public repository)"
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.25280973"
+repository-code: "https://github.com/ph2684/lbm-lp"
 keywords:
   - lattice Boltzmann method
   - half precision
@@ -20,7 +20,7 @@ keywords:
   - stochastic rounding
   - roundoff error
 preferred-citation:
-  type: article
+  type: unpublished
   title: "Roundoff in a lattice Boltzmann method in 16-bit arithmetic"
   authors:
     - family-names: Hasegawa
@@ -28,6 +28,3 @@ preferred-citation:
       affiliation: "Prometech Group, Inc., Hongo Daiichi Bldg. 8F, 3-34-3 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan; Information Technology Center, The University of Tokyo, 2-11-16 Yayoi, Bunkyo-ku, Tokyo 113-8658, Japan"
       orcid: "https://orcid.org/0000-0002-4072-6311"
   notes: "manuscript, not yet submitted"
-  identifiers:
-    - type: other
-      value: "arXiv:TBD"

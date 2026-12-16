@@ -1,15 +1,18 @@
 {
   "title": "lbm-lp: records, emulator and scripts of \"Roundoff in a lattice Boltzmann method in 16-bit arithmetic\"",
   "upload_type": "software",
+  "publication_date": "2026-12-16",
   "version": "v24.1.79",
   "creators": [
     {"name": "Hasegawa, Yuta", "affiliation": "Prometech Group, Inc., Hongo Daiichi Bldg. 8F, 3-34-3 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan; Information Technology Center, The University of Tokyo, 2-11-16 Yayoi, Bunkyo-ku, Tokyo 113-8658, Japan", "orcid": "0000-0002-4072-6311"}
   ],
   "description": "Records of every run, the CPU emulator of a D2Q9 lattice Boltzmann method with every operation rounded to FP16, BF16, FP32 or FP64, the drivers and analysis scripts, the scripts that generate every number and figure of the article, and the dated registrations of the predictions and criteria set before the runs with every verdict, including those that failed. Code: MIT. Records, data and notes: CC BY 4.0.",
+  "access_right": "open",
   "license": "mit",
+  "language": "eng",
   "keywords": ["lattice Boltzmann method", "half precision", "bfloat16", "stochastic rounding", "roundoff error"],
   "related_identifiers": [
-    {"identifier": "arXiv:TBD", "relation": "isSupplementTo", "scheme": "arxiv"}
+    {"identifier": "https://github.com/ph2684/lbm-lp/tree/v24.1.79", "relation": "isIdenticalTo", "scheme": "url", "resource_type": "software"}
   ],
   "notes": "Snapshot without history of the development repository at commit fd1081eb4e0f903db76ab0951594ba041dd9b566, manuscript version v24.1.79."
 }

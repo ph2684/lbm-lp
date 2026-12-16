@@ -3,7 +3,8 @@
 This repository accompanies the article
 
 > Yuta Hasegawa, *Roundoff in a lattice Boltzmann method in 16-bit arithmetic*, manuscript, not yet submitted.
-> arXiv: `[TBD: arXiv identifier]`. DOI of the article: `[TBD]`. DOI of this archive: `[TBD: Zenodo DOI]`.
+
+DOI of this archive (version v24.1.79): [10.5281/zenodo.25280973](https://doi.org/10.5281/zenodo.25280973).
 
 It holds everything the article's Data availability statement promises: the CPU emulator of a D2Q9 lattice
 Boltzmann method in which every arithmetic operation is rounded to FP16, BF16, FP32 or FP64; the drivers that made
@@ -138,4 +139,8 @@ Third-party material: parts of `scripts/v24_runs.py` (the FP16C conversion of Le
 publication distributed under CC BY 4.0; `THIRD_PARTY.md` gives the source, the changes and the licenses of the
 dependencies.
 
-Cite this archive with `CITATION.cff`.
+## How to cite
+
+Please cite the article and this archive. `CITATION.cff` gives both (GitHub's "Cite this repository" reads it):
+the article as the preferred citation, and the archive as software with its DOI
+[10.5281/zenodo.25280973](https://doi.org/10.5281/zenodo.25280973).
