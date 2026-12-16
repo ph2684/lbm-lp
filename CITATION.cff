@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use these records or this code, please cite the article and this archive."
+title: "lbm-lp: records, emulator and scripts of 'Roundoff in a lattice Boltzmann method in 16-bit arithmetic'"
+type: software
+authors:
+  - family-names: Hasegawa
+    given-names: Yuta
+    affiliation: "Prometech Group, Inc., Hongo Daiichi Bldg. 8F, 3-34-3 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan; Information Technology Center, The University of Tokyo, 2-11-16 Yayoi, Bunkyo-ku, Tokyo 113-8658, Japan"
+    orcid: "https://orcid.org/0000-0002-4072-6311"
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+version: "v24.1.79"
+date-released: "TBD"
+doi: "TBD (Zenodo DOI of this archive)"
+repository-code: "TBD (URL of the public repository)"
+keywords:
+  - lattice Boltzmann method
+  - half precision
+  - bfloat16
+  - stochastic rounding
+  - roundoff error
+preferred-citation:
+  type: article
+  title: "Roundoff in a lattice Boltzmann method in 16-bit arithmetic"
+  authors:
+    - family-names: Hasegawa
+      given-names: Yuta
+      affiliation: "Prometech Group, Inc., Hongo Daiichi Bldg. 8F, 3-34-3 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan; Information Technology Center, The University of Tokyo, 2-11-16 Yayoi, Bunkyo-ku, Tokyo 113-8658, Japan"
+      orcid: "https://orcid.org/0000-0002-4072-6311"
+  notes: "manuscript, not yet submitted"
+  identifiers:
+    - type: other
+      value: "arXiv:TBD"

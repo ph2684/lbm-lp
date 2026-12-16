@@ -1,0 +1,128 @@
+{
+ "a": {
+  "rows": [
+   {
+    "prec": "bf16",
+    "rounding": "sr",
+    "in_format": true,
+    "changed": true,
+    "n": 648,
+    "also_fp32": true
+   },
+   {
+    "prec": "bf16",
+    "rounding": "rne",
+    "in_format": true,
+    "changed": true,
+    "n": 648,
+    "also_fp32": true
+   },
+   {
+    "prec": "bf16",
+    "rounding": "sr",
+    "qcorr": 1,
+    "qround": "sr",
+    "qmass": 1,
+    "in_format": true,
+    "changed": true,
+    "n": 648,
+    "also_fp32": true
+   },
+   {
+    "prec": "fp16",
+    "rounding": "sr",
+    "in_format": true,
+    "changed": true,
+    "n": 648,
+    "also_fp32": true
+   },
+   {
+    "prec": "fp16",
+    "rounding": "rne",
+    "in_format": true,
+    "changed": true,
+    "n": 648,
+    "also_fp32": true
+   },
+   {
+    "prec": "fp16",
+    "rounding": "sr",
+    "qcorr": 1,
+    "qround": "sr",
+    "qmass": 1,
+    "in_format": true,
+    "changed": true,
+    "n": 648,
+    "also_fp32": true
+   }
+  ],
+  "before_store_in_format": 0.0,
+  "pass": true
+ },
+ "b": {
+  "rows": [
+   {
+    "prec": "bf16",
+    "U0y": 0.08,
+    "steps": 3,
+    "bit_equal": true,
+    "max_abs_diff": 0.0,
+    "n": 648
+   },
+   {
+    "prec": "bf16",
+    "U0y": 0.0,
+    "U0x": 0.08,
+    "steps": 3,
+    "bit_equal": true,
+    "max_abs_diff": 0.0,
+    "n": 648
+   },
+   {
+    "prec": "fp16",
+    "U0y": 0.08,
+    "steps": 3,
+    "bit_equal": true,
+    "max_abs_diff": 0.0,
+    "n": 648
+   },
+   {
+    "prec": "fp16",
+    "U0y": 0.0,
+    "U0x": 0.08,
+    "steps": 3,
+    "bit_equal": true,
+    "max_abs_diff": 0.0,
+    "n": 648
+   }
+  ],
+  "pass": true
+ },
+ "d": {
+  "rows": [
+   {
+    "U0y": 0.08,
+    "steps": 10,
+    "max_abs_diff": 1.3572476476042539e-14,
+    "relative": 1.3090737341862017e-14
+   },
+   {
+    "U0y": 0.0,
+    "U0x": 0.08,
+    "steps": 10,
+    "max_abs_diff": 1.9872992140790302e-14,
+    "relative": 9.652678885684916e-15
+   },
+   {
+    "U0y": 0.0,
+    "steps": 10,
+    "max_abs_diff": 1.9345636204093353e-14,
+    "relative": 2.1761502758897142e-14
+   }
+  ],
+  "matrix_rows_equal": true,
+  "norms_equal": true,
+  "rows_orthogonal": true,
+  "pass": true
+ }
+}

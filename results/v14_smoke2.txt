@@ -1,0 +1,31 @@
+dither sr 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['1.2e-05', '2.3e-05', '6.3e-05'] E2D_b ['1.4e-09', '1.5e-09', '3.2e-09'] Gneq_a end 0.0794 353.2s
+dither sr 0.0002 steps 495 stopped 495 first nf 2.3 E2D_a max at 1,4,8 T_a ['1.7e-05', '26', 'nan'] E2D_b ['5.2e-09', '2.1e-05', '4.2e+05'] Gneq_a end nan 0.6s
+dither rtn 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['3.5e-06', '2.2e-05', '8e-05'] E2D_b ['1.4e-09', '1.5e-09', '3.2e-09'] Gneq_a end 0.233 1.4s
+dither rtn 0.0002 steps 495 stopped 495 first nf 2.3 E2D_a max at 1,4,8 T_a ['6.4e-06', '0.011', 'nan'] E2D_b ['5.2e-09', '2.1e-05', '4.2e+05'] Gneq_a end nan 0.6s
+dither rz 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['2.1e-08', '8.2e-15', '1.7e-22'] E2D_b ['1.4e-09', '1.5e-09', '3.2e-09'] Gneq_a end 3.02e-16 1.4s
+dither rz 0.0002 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['5e-08', '2.9e-11', '2.5e-14'] E2D_b ['5.2e-09', '2.1e-05', '8e+02'] Gneq_a end 1.68e-07 1.4s
+dither fp32 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['1.4e-09', '1.5e-09', '3.2e-09'] E2D_b ['1.4e-09', '1.5e-09', '3.2e-09'] Gneq_a end 0.0511 1.4s
+dither fp32 0.0002 steps 495 stopped 495 first nf None E2D_a max at 1,4,8 T_a ['5.2e-09', '2.1e-05', '3.2e+05'] E2D_b ['5.2e-09', '2.1e-05', '4.2e+05'] Gneq_a end 2.01e+24 0.6s
+dither p-rtn 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['8e-08', '1.4e-07', '2.5e-07'] E2D_b ['1.4e-09', '1.5e-09', '3.2e-09'] Gneq_a end 0.0515 1.8s
+dither p-rtn 0.0002 steps 495 stopped 495 first nf 3.2 E2D_a max at 1,4,8 T_a ['1.4e-07', '0.00025', '4e+02'] E2D_b ['5.2e-09', '2.1e-05', '4.2e+05'] Gneq_a end 1.66e+17 0.6s
+dither p-sr 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['1.5e-07', '4e-07', '5.8e-07'] E2D_b ['1.4e-09', '1.5e-09', '3.2e-09'] Gneq_a end 0.052 1.4s
+dither p-sr 0.0002 steps 495 stopped 495 first nf 3.1 E2D_a max at 1,4,8 T_a ['3.1e-07', '0.00025', '2.4e+02'] E2D_b ['5.2e-09', '2.1e-05', '4.2e+05'] Gneq_a end 1.62e+30 0.6s
+xinv sr 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['9.8e-06', '3.7e-05', '5.3e-05'] E2D_b ['2e-35', '6e-35', '1.2e-34'] Gneq_a end 0.0734 1.7s
+xinv sr 0.0002 steps 1200 stopped None first nf 2.2 E2D_a max at 1,4,8 T_a ['1.8e-05', '0.041', 'nan'] E2D_b ['6e-35', '9.2e-35', '6.4e-35'] Gneq_a end nan 1.4s
+xinv rtn 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['8.8e-35', '6e-35', '1.1e-34'] E2D_b ['2e-35', '6e-35', '1.2e-34'] Gneq_a end 0.0989 1.4s
+xinv rtn 0.0002 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['6e-35', '6.8e-35', '9.6e-35'] E2D_b ['6e-35', '9.2e-35', '6.4e-35'] Gneq_a end 1.31 1.4s
+xinv rz 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['2.6e-38', '6.9e-46', '6.5e-53'] E2D_b ['2e-35', '6e-35', '1.2e-34'] Gneq_a end 3.2e-16 1.4s
+xinv rz 0.0002 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['8.2e-39', '3.2e-41', '1.3e-44'] E2D_b ['6e-35', '9.2e-35', '6.4e-35'] Gneq_a end 1.78e-07 1.4s
+xinv fp32 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['7.6e-35', '8.4e-35', '4.6e-35'] E2D_b ['2e-35', '6e-35', '1.2e-34'] Gneq_a end 0.0511 1.4s
+xinv fp32 0.0002 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['4e-35', '7.6e-35', '7.6e-35'] E2D_b ['6e-35', '9.2e-35', '6.4e-35'] Gneq_a end 0.152 1.4s
+xinv p-rtn 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['6.4e-35', '1.1e-34', '8.8e-35'] E2D_b ['2e-35', '6e-35', '1.2e-34'] Gneq_a end 0.0524 1.4s
+xinv p-rtn 0.0002 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['4.8e-35', '9.6e-35', '8e-35'] E2D_b ['6e-35', '9.2e-35', '6.4e-35'] Gneq_a end 0.299 1.4s
+xinv p-sr 0.02 steps 1200 stopped None first nf None E2D_a max at 1,4,8 T_a ['1.4e-07', '3.6e-07', '7.2e-07'] E2D_b ['2e-35', '6e-35', '1.2e-34'] Gneq_a end 0.052 1.4s
+xinv p-sr 0.0002 steps 1200 stopped None first nf 3.1 E2D_a max at 1,4,8 T_a ['3.2e-07', '0.00055', 'nan'] E2D_b ['6e-35', '9.2e-35', '6.4e-35'] Gneq_a end nan 1.4s
+col sr dA end -0.000814 theta 0.00216 Eoth_a/Esig 0.000368 0.6s
+col rtn dA end 0.00307 theta 0.00296 Eoth_a/Esig 0.000322 0.6s
+col rz dA end -0.399 theta 0.013 Eoth_a/Esig 0.000309 0.6s
+col fp32 dA end 3.6e-10 theta 3.87e-07 Eoth_a/Esig 1.43e-08 0.6s
+col p-rtn dA end -0.000345 theta 0.00329 Eoth_a/Esig 1.23e-05 0.6s
+col p-sr dA end 0.000647 theta 0.00344 Eoth_a/Esig 1.88e-05 0.6s
+P-SR std D/floor [0.93, 0.98, 0.88] 16-bit SR std D/floor [15.98, 16.4, 13.33] column irb theta_pred end 0.018930839101805742 noise_pred end 0.0012464244086641408

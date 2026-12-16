@@ -1,0 +1,7 @@
+1. coll=std, mask=all: bit-identical to theory_lab.run_col (populations and RNG state) after 300 steps, fp16/bf16 x RNE/SR/RZ x horner/split/linear x BGK/TRT
+2. mrt and proj = std in fp64 (U = 0.05, N 24, 2000 steps, BGK omega 0.6/1.5/1.98, TRT (1.2,1.9)/(1.9,1.2), horner and linear): max relative difference 1.09e-14
+3. fp16 omega 1.9: rms change of the column momentum in one SR step / eps: std 4.23, mrt 1.93, proj 0.384
+3. bf16 omega 1.9: rms change of the column momentum in one SR step / eps: std 3.63, mrt 1.89, proj 0.342
+4. fd_relax: omega = 1 (RNE) bit-identical to ftcs_d with the same stored d; fp64 = FTCS with d_eff
+5. measure_x beta = counterexamples.measure beta (one SR point, 8 replicas)
+6. 2D functional: = column functional (Model.shear_k) on x-invariant kicks; left eigenvector of the fp64 step for oblique waves (1,1), (1,2)

@@ -1,0 +1,18 @@
+64 18.12 core-h; trunc 15
+{"prec": "bf16", "nx": 16, "ny": 16, "U": 0.02, "coll": "std", "rounding": "rne", "arith": "fp32", "qcorr": null, "U0x": null, "U0y": null, "ysh": 1, "us_per_node_step_rep": 1.760216946422588, "nf": 0, "theta_mean": -0.001602488, "theta_sd": 0.0026543754442489857, "dJx_mean": 21.46625, "dJy_mean": -6.71425, "dJy_rms": 15.714886405889162}
+{"prec": "bf16", "nx": 16, "ny": 16, "U": 0.02, "coll": "std", "rounding": "rne", "arith": "fp32", "qcorr": null, "U0x": 0.02, "U0y": null, "ysh": 1, "us_per_node_step_rep": 1.6200128811760806, "nf": 0, "theta_mean": 0.006709365, "theta_sd": 0.011300738061015085, "dJx_mean": -201.97375, "dJy_mean": 15.971200000000003, "dJy_rms": 61.328543061612024}
+{"prec": "bf16", "nx": 16, "ny": 16, "U": 0.02, "coll": "std", "rounding": "rne", "arith": "fp32", "qcorr": 1, "U0x": 0.02, "U0y": null, "ysh": 1, "us_per_node_step_rep": 2.0091717487957794, "nf": 0, "theta_mean": 0.001094875, "theta_sd": 0.00411504429889582, "dJx_mean": 14.484499999999999, "dJy_mean": -0.12514, "dJy_rms": 0.5087574793062014}
+{"prec": "bf16", "nx": 16, "ny": 16, "U": 0.02, "coll": "std", "rounding": "sr", "arith": "fp32", "qcorr": null, "U0x": 0.02, "U0y": null, "ysh": null, "us_per_node_step_rep": 1.609980608918704, "nf": 0, "theta_mean": 0.010145975, "theta_sd": 0.008292354546923026, "dJx_mean": -59.916999999999994, "dJy_mean": 48.62175, "dJy_rms": 53.355826450819784}
+{"fp64": true, "prec": "bf16", "n": 38, "flow": [0.0, 0.02], "finite": true, "E2D_over_wave": 4.487581123257549e-08, "modulus_vs_analytic": -0.003346846695878758}
+{"fp64": true, "prec": "bf16", "n": 38, "flow": [0.0, 0.08], "finite": true, "E2D_over_wave": 4.2936474963837825e-08, "modulus_vs_analytic": 0.01484242586151463}
+{"fp64": true, "prec": "bf16", "n": 38, "flow": [0.02, 0.0], "finite": true, "E2D_over_wave": 5.675403371523267e-08, "modulus_vs_analytic": -0.0045480995923918854}
+{"fp64": true, "prec": "bf16", "n": 38, "flow": [0.08, 0.0], "finite": true, "E2D_over_wave": 4.0823642383321297e-07, "modulus_vs_analytic": -0.004548201424604992}
+{"fp64": true, "prec": "fp16", "n": 38, "flow": [0.0, 0.02], "finite": true, "E2D_over_wave": 1.3083772013167432e-09, "modulus_vs_analytic": -0.0033494055015502733}
+{"fp64": true, "prec": "fp16", "n": 38, "flow": [0.0, 0.08], "finite": true, "E2D_over_wave": 1.3923642761408854e-09, "modulus_vs_analytic": 0.01487677239973384}
+{"fp64": true, "prec": "fp16", "n": 38, "flow": [0.02, 0.0], "finite": true, "E2D_over_wave": 4.562662095400402e-10, "modulus_vs_analytic": -0.0045525951620916105}
+{"fp64": true, "prec": "fp16", "n": 38, "flow": [0.08, 0.0], "finite": true, "E2D_over_wave": 1.1357235331326562e-08, "modulus_vs_analytic": -0.004552894452426792}
+{"fp64": true, "prec": "bf16", "n": 24, "flow": [0.0, 0.02], "finite": true, "E2D_over_wave": 1.7720051166228633e-07, "modulus_vs_analytic": -0.010201041798854615}
+{"fp64": true, "prec": "bf16", "n": 24, "flow": [0.0, 0.08], "finite": true, "E2D_over_wave": 1.3859375139932606e-07, "modulus_vs_analytic": 0.00804747395286265}
+{"fp64": true, "prec": "bf16", "n": 24, "flow": [0.02, 0.0], "finite": true, "E2D_over_wave": 8.473762538330376e-08, "modulus_vs_analytic": -0.011406049674863139}
+{"fp64": true, "prec": "bf16", "n": 24, "flow": [0.08, 0.0], "finite": true, "E2D_over_wave": 8.80519210613809e-07, "modulus_vs_analytic": -0.011405745337923712}
+

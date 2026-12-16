@@ -1,0 +1,5 @@
+selftest: bit-identical to Fast (shifted) and D2Q9 (unshifted); pimode conserves mass and J
+kernel == numpy reference (RNE, 20 steps, fp16/bf16/fp32, 1-D/2-D, a/b/c/d)
+selftest: theory_lab default path bit-identical; FTCS a/b/c/d unchanged, w/s6 = numpy; LCol = Col; trt_C = kernel Jacobian; D1Q3(omega=1) = 1:4:1; 2D(identical columns) = column; predictor = sr_law
+R selftest fp16: R4 (rotated / reflected index order) bit-identical to the column; in the kernel's own order 414 (rotated) and 411 (reflected) of 432 populations differ after 200 steps (RNE)
+R selftest bf16: R4 (rotated / reflected index order) bit-identical to the column; in the kernel's own order 430 (rotated) and 432 (reflected) of 432 populations differ after 200 steps (RNE)

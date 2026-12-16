@@ -1,0 +1,291 @@
+"""v17: the criteria of notes/v17-prereg.md, section 4, on results/v17_runs.jsonl.gz and the v15.1 references
+-> results/v17.md, results/v17.json.
+
+    uv run --no-project python scripts/v17_analysis.py [records.jsonl[.gz]]    # a path: print only (smoke records)
+
+L is the mean loss -mean(dA) after one decay time in per cent, s.e. = sd / sqrt(n); chunks of one arm are pooled.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+os.environ["V15_1_MASS"] = "1"
+sys.path.insert(0, HERE)
+import numpy as np  # noqa: E402
+
+import v15_1_analysis as A  # noqa: E402
+
+OA, OB, OC = 0.0203, 0.0501, 0.01  # 2 - omega as recorded (rounded to 4 places)
+FLN = {(0.0, 0.0): "rest", (0.0, 0.08): "across", (0.08, 0.0): "along"}
+SUMC, SUMN, FIN = 1, 64, 32
+
+
+def rd(path):
+    op = gzip.open if path.endswith(".gz") else open
+    with op(path, "rt", encoding="utf-8") as fh:
+        return [json.loads(x) for x in fh if x.strip()]
+
+
+def stat(v):
+    v = np.asarray(v, float)
+    v = v[np.isfinite(v)]
+    n = v.size
+    m = float(-100 * v.mean())
+    se = float(100 * v.std(ddof=1) / math.sqrt(n)) if n > 1 else float("nan")
+    return {"n": int(n), "L": m, "se": se, "z": m / se if se else 0.0, "sd": float(100 * v.std(ddof=1)) if n > 1 else 0.0}
+
+
+def ref(d):
+    """A v15.1 aggregate (mean of dA as a fraction) as an L record."""
+    return {"n": d["n"], "L": -100 * d["mean"], "se": 100 * d["se"], "z": -d["mean"] / d["se"], "sd": 100 * d["sd"]}
+
+
+def key(s):
+    return (s["blk"], s["prec"], s["nx"], s["ny"], round(2 - s["om"], 4), FLN[(s.get("U0x", 0.0), s.get("U0y", 0.0))],
+            "mix" if s.get("arith") else "16", s.get("gm"), s["U"])
+
+
+class Pooled:
+    """An arm with its chunks pooled: L of dA and the mode error from theta and dA at the last record."""
+
+    def __init__(self, recs):
+        self.s = recs[0]["spec"]
+        dA, th = [], []
+        for r in recs:
+            i = len(r["t"]) - 1
+            dA.append(A.arr(r["dA"][i]))
+            th.append(np.unwrap(np.array([A.arr(x) for x in r["theta"][: i + 1]]), axis=0)[-1])
+        self.dA, self.th = np.concatenate(dA), np.concatenate(th)
+        self.st = stat(self.dA)
+        ok = np.isfinite(self.dA) & np.isfinite(self.th)
+        self.em = float(math.sqrt((self.th[ok] ** 2).mean() + (self.dA[ok] ** 2).mean()))
+        self.nchunks = len(recs)
+
+
+def load(path):
+    by = {}
+    for r in rd(path):
+        by.setdefault(key(r["spec"]), []).append(r)
+    return {k: Pooled(v) for k, v in by.items()}
+
+
+def references():
+    """v15.1 arms with the correction of mass and momentum (as v15_2_recheck.find) and the block G/H aggregates."""
+    arms = [A.Arm(r) for r in A.load("runs")]
+
+    def find(blk, prec, n, flow, arith="16"):
+        out = [a for a in arms if a.blk == blk and (a.prec, a.N, a.flow, a.coll, a.rnd, a.arith, a.corr, a.U)
+               == (prec, n, flow, "irb", "sr", arith, True, 0.08) and a.nx == n and not a.s.get("qacc")]
+        return out[0] if len(out) == 1 else None
+
+    R = {}
+    for blk, d in (("A", OB), ("B", OA)):
+        for prec in ("bf16", "fp16"):
+            for n in (24, 38, 66, 96):
+                for fl, nm in FLN.items():
+                    for ar in ("16", "fp32"):
+                        a = find(blk, prec, n, fl, ar)
+                        if a is not None:
+                            R[(prec, n, d, nm, "mix" if ar == "fp32" else "16")] = {
+                                **stat(a.dA), "em": a.e_mode}
+    M = json.load(open(os.path.join(ROOT, "results", "v15_1_mass_mech.json"), encoding="utf-8"))
+    G = {k: ref(M["G"][k]) for k in ("all", "fin", "ctl")}
+    G["sum"] = ref(M["G"]["one"]["SUM"]["dA"])
+    G["U04"] = ref(M["H"]["U"])
+    return R, G
+
+
+def ratio(a, b):
+    r = a["L"] / b["L"]
+    return r, abs(r) * math.hypot(a["se"] / a["L"], b["se"] / b["L"])
+
+
+def slope(pts):
+    """Weighted least-squares slope of ln L on ln x over resolved points [(x, rec)]; None with fewer than two."""
+    p = [(x, r) for x, r in pts if r["z"] >= 3]
+    if len(p) < 2:
+        return None
+    X = np.array([math.log(x) for x, _ in p])
+    Y = np.array([math.log(r["L"]) for _, r in p])
+    W = np.array([(r["L"] / r["se"]) ** 2 for _, r in p])
+    Xm = (W * X).sum() / W.sum()
+    Sxx = (W * (X - Xm) ** 2).sum()
+    b = (W * (X - Xm) * (Y - (W * Y).sum() / W.sum())).sum() / Sxx
+    return {"p": float(b), "se": float(1 / math.sqrt(Sxx)), "n": len(p)}
+
+
+def fmt(r):
+    return f"{r['L']:+.3f} ± {r['se']:.3f} (n {r['n']}, z {r['z']:+.1f})" if r else "–"
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    smoke = len(sys.argv) > 1
+    path = sys.argv[1] if smoke else os.path.join(ROOT, "results", "v17_runs.jsonl.gz")
+    P = load(path)
+    R, G = references()
+    res, o = {}, ["# v17: the mean amplitude loss (notes/v17-prereg.md)", "",
+                  "Generated by `scripts/v17_analysis.py`. L = −mean â after one decay time, % (s.e., replicas n, z).", ""]
+
+    def get(blk, prec, nx, n, d, fl, sch, gm=None, U=0.08):
+        p = P.get((blk, prec, nx, n, d, fl, sch, gm, U))
+        return None if p is None else dict(p.st, em=p.em)
+
+    def nn(prec, n, d, fl, sch):  # an N x N arm: v17 first, else the v15.1 reference
+        return get("N", prec, n, n, d, fl, sch) or R.get((prec, n, d, fl, sch))
+
+    # ---- arms ----
+    o += ["## Arms", "", "| block | lattice | format | 2 − ω | flow | scheme | L, % | e_m |", "|---|---|---|---|---|---|---|---|"]
+    for k in sorted(P, key=lambda k: (k[0], k[2], k[3], -k[4], k[5], k[6], str(k[7]))):
+        p = P[k]
+        o.append(f"| {k[0]} | {k[2]} × {k[3]} | {k[1]} | {k[4]} | {k[5]} | {k[6]}{'' if k[7] is None else ' gm ' + str(k[7])}"
+                 f"{'' if k[8] == 0.08 else ' U ' + str(k[8])} | {fmt(p.st)} | {p.em:.4f} |")
+    res["arms"] = [{"key": list(map(str, k)), **P[k].st, "em": P[k].em} for k in P]
+
+    # ---- block G ----
+    D = {"L": G["all"]["L"] - G["fin"]["L"], "se": math.hypot(G["all"]["se"], G["fin"]["se"])}
+    g = {gm: get("G", "bf16", 24, 24, OA, "across", "16", gm) for gm in (FIN | SUMC, FIN | SUMN, FIN | SUMC | SUMN,
+                                                                         127 & ~(SUMC | SUMN))}
+    out = {"D": D}
+    if all(g.values()):
+        sc = (g[FIN | SUMC]["L"] - G["fin"]["L"]) / D["L"]
+        sn = (g[FIN | SUMN]["L"] - G["fin"]["L"]) / D["L"]
+        both = g[FIN | SUMC | SUMN]
+        g1 = abs(both["L"] - G["sum"]["L"]) <= 3 * math.hypot(both["se"], G["sum"]["se"])
+        if D["L"] < 3 * D["se"]:
+            v = "not resolved"
+        elif sc >= 0.6 and sn < 0.3:
+            v = "SUMc"
+        elif sn >= 0.6 and sc < 0.3:
+            v = "SUMn"
+        elif sc >= 0.3 and sn >= 0.3:
+            v = "both"
+        else:
+            v = "neither alone"
+        g3 = g[127 & ~(SUMC | SUMN)]["L"] - G["fin"]["L"] <= 0.3 * D["L"]
+        out |= {"G1": g1, "sc": sc, "sn": sn, "G2": v, "G3": g3}
+        o += ["", "## Block G: which half of the sums (BF16 24 × 24, 0.0203, across)", "",
+              f"v15.1 references: all {fmt(G['all'])}, FIN {fmt(G['fin'])}, control {fmt(G['ctl'])}, FIN + SUM "
+              f"{fmt(G['sum'])}; D = {D['L']:.3f} ± {D['se']:.3f}.", "",
+              f"- FIN + SUMc {fmt(g[FIN | SUMC])}; FIN + SUMn {fmt(g[FIN | SUMN])}; FIN + both {fmt(both)}; "
+              f"all but SUM {fmt(g[127 & ~(SUMC | SUMN)])}",
+              f"- G1 (FIN + both within 3 s.e. of v15.1 FIN + SUM): {'pass' if g1 else 'FAIL'}",
+              f"- G2: s_c = {sc:.2f}, s_n = {sn:.2f}: **{v}**",
+              f"- G3 (all but SUM − FIN ≤ 0.3 D): {'pass' if g3 else 'FAIL'}"]
+    res["G"] = out
+
+    # ---- block N ----
+    o += ["", "## Block N: N × N nodes", ""]
+    N = {}
+    n1 = {}
+    for n in (24, 38):
+        for fl in ("across", "rest"):
+            pts = [(A.nu_of(2 - d), nn("bf16", n, d, fl, "16")) for d in (OB, OA, OC)]
+            pts = [(c, r) for c, r in pts if r]
+            sl = slope(pts)
+            n1[f"{n}|{fl}"] = sl
+            band = (None if sl is None else -2.6 <= sl["p"] <= -1.3) if fl == "across" else None
+            o.append(f"- N1 {n} × {n} {fl}: " + "; ".join(f"ν {c:.5f}: {fmt(r)}" for c, r in pts) + " → exponent in ν "
+                     + (f"{sl['p']:+.2f} ± {sl['se']:.2f} ({sl['n']} arms)" if sl else "not fitted")
+                     + ("" if band is None else f" — {'pass' if band else 'FAIL'} [−2.6, −1.3]"))
+            if fl == "across":
+                N.setdefault("N1", []).append(band)
+    N["N1_fits"] = n1
+    n2 = {}
+    for fl in ("across", "rest"):
+        pts = [(n, nn("bf16", n, OA, fl, "16")) for n in (24, 38, 66)]
+        pts = [(n, r) for n, r in pts if r]
+        sl = slope(pts)
+        v = None if sl is None else ("grows" if sl["p"] > 2 * sl["se"] else "flat" if abs(sl["p"]) <= 2 * sl["se"]
+                                     else "falls")
+        n2[fl] = {"fit": sl, "verdict": v}
+        o.append(f"- N2 {fl}, 0.0203: " + "; ".join(f"N = {n}: {fmt(r)}" for n, r in pts) + " → exponent in N "
+                 + (f"{sl['p']:+.2f} ± {sl['se']:.2f}: **{v}**" if sl else "not fitted"))
+    N["N2"] = n2
+    n3, n6 = [], []
+    for k, p in P.items():
+        if k[0] != "N" or k[6] != "16":
+            continue
+        c = P.get(k[:6] + ("mix",) + k[7:])
+        if c is None:
+            continue
+        a, b = p.st, c.st
+        ok = None if a["z"] < 3 else b["L"] <= max(a["L"] / 2, 3 * b["se"])
+        n3.append({"arm": f"{k[1]} {k[3]} {k[4]} {k[5]}", "L16": a, "Lmix": b, "pass": ok})
+        n6.append({"arm": f"{k[1]} {k[3]} {k[4]} {k[5]}", "rm": p.em / c.em,
+                   "share": (a["L"] / 100) ** 2 / p.em ** 2})
+    N["N3"] = n3
+    N["N6"] = n6
+    o += ["", "| pair | L 16 | L mix | N3 | mode ratio 16/mix | share of e_m² from the mean (16) |", "|---|---|---|---|---|---|"]
+    for x, y in zip(n3, n6):
+        o.append(f"| {x['arm']} | {fmt(x['L16'])} | {fmt(x['Lmix'])} | "
+                 f"{'–' if x['pass'] is None else 'pass' if x['pass'] else 'FAIL'} | {y['rm']:.2f} | {y['share']:.2f} |")
+    b38 = R.get(("bf16", 38, OA, "across", "16"))
+    n4 = []
+    for fl in ("rest", "across"):
+        h = get("N", "fp16", 38, 38, OA, fl, "16")
+        if h and b38:
+            n4.append({"flow": fl, "L": h, "bound": b38["L"] / 16, "pass": h["L"] <= b38["L"] / 16})
+            o.append(f"- N4 FP16 38 × 38 {fl}: {fmt(h)} against {b38['L'] / 16:.3f}: {'pass' if n4[-1]['pass'] else 'FAIL'}")
+    N["N4"] = n4
+    n5 = []
+    for d in (OC, OA):
+        al, ac = nn("bf16", 24, d, "along", "16"), nn("bf16", 24, d, "across", "16")
+        if al and ac:
+            r, se = ratio(al, ac)
+            n5.append({"delta": d, "ratio": r, "se": se, "in": 0.5 <= r <= 3})
+            o.append(f"- N5 along / across, 24 × 24, {d}: {r:.2f} ± {se:.2f} ({'in' if n5[-1]['in'] else 'outside'} [0.5, 3])")
+    N["N5"] = n5
+    res["N"] = N
+
+    # ---- block U ----
+    u = get("U", "bf16", 24, 24, OA, "across", "16", None, 0.02)
+    ref8 = R.get(("bf16", 24, OA, "across", "16"))
+    if u and ref8:
+        r, se = ratio(u, ref8)
+        v = "relative" if 0.5 <= r <= 2 else "fixed defect" if 2.5 <= r <= 6 else "mixed"
+        res["U"] = {"L": u, "ratio": r, "se": se, "verdict": v, "U04": G["U04"]}
+        o += ["", f"## Block U: U = 0.02 at U_0y = 0.08: {fmt(u)}; over U = 0.08 (v15.1): {r:.2f} ± {se:.2f}: **{v}** "
+                  f"(v15.1 U = 0.04: {fmt(G['U04'])})"]
+
+    # ---- block L ----
+    o += ["", "## Block L: 1 × 24 nodes", ""]
+    L = {}
+    l1 = get("L", "bf16", 1, 24, OA, "across", "16")
+    if l1 and ref8:
+        r, se = ratio(l1, ref8)
+        v = "local" if r >= 0.5 else "absent" if r <= 0.2 else "partly"
+        L["L1"] = {"ratio": r, "se": se, "verdict": v}
+        o.append(f"- L1 1 × 24 / 24 × 24, across, 0.0203: {fmt(l1)} over {fmt(ref8)} = {r:.2f} ± {se:.2f}: **{v}**")
+    pts = [(A.nu_of(2 - d), get("L", "bf16", 1, 24, d, "across", "16")) for d in (OB, OA, OC)]
+    pts = [(d, r) for d, r in pts if r]
+    sl = slope(pts)
+    L["L2"] = sl
+    o.append("- L2 exponent in ν, 1 × 24 across: " + (f"{sl['p']:+.2f} ± {sl['se']:.2f}" if sl else "not fitted"))
+    l3 = []
+    for d in (OB, OA, OC):
+        for fl in ("across", "rest", "along"):
+            a, b = get("L", "bf16", 1, 24, d, fl, "16"), get("L", "bf16", 1, 24, d, fl, "mix")
+            if a and b:
+                ok = None if a["z"] < 3 else b["L"] <= max(a["L"] / 2, 3 * b["se"])
+                l3.append({"delta": d, "flow": fl, "L16": a, "Lmix": b, "pass": ok})
+                o.append(f"- 1 × 24 {d} {fl}: 16 {fmt(a)}; mix {fmt(b)}; L3 "
+                         f"{'–' if ok is None else 'pass' if ok else 'FAIL'}")
+    L["L3"] = l3
+    res["L"] = L
+
+    text = "\n".join(o) + "\n"
+    print(text)
+    if not smoke:
+        open(os.path.join(ROOT, "results", "v17.md"), "w", encoding="utf-8", newline="\n").write(text)
+        json.dump(res, open(os.path.join(ROOT, "results", "v17.json"), "w", encoding="utf-8"), indent=1, default=str)
+
+
+if __name__ == "__main__":
+    main()

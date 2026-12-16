@@ -1,0 +1,39 @@
+start 2026-11-19 15:10:29 JST load 6.15
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+   Building lbmlp @ file://<data-root>/d1q3/code
+      Built lbmlp @ file://<data-root>/d1q3/code
+Installed 10 packages in 6.91s
+bf16 16 0.1 1 s
+bf16 16 0.1 maxrss_kb=190900 cpu_s=2.85
+bf16 32 0.05 15 s
+bf16 32 0.05 maxrss_kb=148628 cpu_s=15.35
+fp16 32 0.05 15 s
+fp16 32 0.05 maxrss_kb=145404 cpu_s=15.48
+bf16 16 0.02 5 s
+bf16 16 0.02 maxrss_kb=148988 cpu_s=5.74
+fp16 16 0.02 6 s
+fp16 16 0.02 maxrss_kb=148908 cpu_s=5.96
+bf16 16 0.05 3 s
+bf16 16 0.05 maxrss_kb=149152 cpu_s=3.46
+fp16 16 0.05 3 s
+fp16 16 0.05 maxrss_kb=148864 cpu_s=3.68
+bf16 64 0.1 1 s
+bf16 64 0.1 maxrss_kb=149028 cpu_s=1.50
+fp16 64 0.1 1 s
+bf16 32 0.1 0 s
+fp16 64 0.1 maxrss_kb=149212 cpu_s=1.49
+bf16 32 0.1 maxrss_kb=148816 cpu_s=0.72
+fp16 16 0.1 0 s
+fp16 32 0.1 0 s
+fp16 16 0.1 maxrss_kb=147876 cpu_s=0.63
+fp16 32 0.1 maxrss_kb=148296 cpu_s=0.77
+fp16 32 0.02 46 s
+fp16 32 0.02 maxrss_kb=148268 cpu_s=46.25
+bf16 32 0.02 47 s
+bf16 32 0.02 maxrss_kb=148824 cpu_s=46.58
+bf16 64 0.05 134 s
+bf16 64 0.05 maxrss_kb=144740 cpu_s=133.90
+fp16 64 0.05 137 s
+fp16 64 0.05 maxrss_kb=147872 cpu_s=137.03
+end 2026-11-19 15:12:57 JST

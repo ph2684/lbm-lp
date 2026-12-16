@@ -1,0 +1,53 @@
+{
+ "key": "U=0.08|U0y=0.08|blk=M|coll=irb|delta=0.0501466522043|flow=shear|ndt=1|ne=0|nx=24|ny=24|om=1.9498533478|prec=bf16|qcorr=1|qmass=1|qround=sr|rates=bgk|reps=32|rounding=sr|salt=v16",
+ "steps": 170,
+ "t": [
+  [
+   0,
+   170
+  ],
+  [
+   0,
+   170
+  ]
+ ],
+ "seconds": 470.8107612133026,
+ "q": {
+  "theta": {
+   "equal_as_recorded": true,
+   "max_abs_diff": 0.0,
+   "n": 32
+  },
+  "dA": {
+   "equal_as_recorded": true,
+   "max_abs_diff": 0.0,
+   "n": 32
+  },
+  "erel": {
+   "equal_as_recorded": true,
+   "max_abs_diff": 0.0,
+   "n": 32
+  },
+  "dM": {
+   "equal_as_recorded": true,
+   "max_abs_diff": 0.0,
+   "n": 32
+  },
+  "dJy": {
+   "equal_as_recorded": true,
+   "max_abs_diff": 0.0,
+   "n": 32
+  },
+  "ehigh": {
+   "equal_as_recorded": true,
+   "max_abs_diff": 0.0,
+   "n": 32
+  },
+  "erho": {
+   "equal_as_recorded": true,
+   "max_abs_diff": 0.0,
+   "n": 32
+  }
+ },
+ "pass": true
+}

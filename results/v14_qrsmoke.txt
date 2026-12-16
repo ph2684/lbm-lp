@@ -1,0 +1,12 @@
+Q proj 0 None steps 1950 theta_rms 0.0353 dJy_rms 80.3 dM_rms 253.7 dA_mean -0.0036 495s
+Q proj 1 sr steps 1950 theta_rms 0.0044 dJy_rms 0.36 dM_rms 243.23 dA_mean -0.0031 15s
+Q proj 16 sr steps 1950 theta_rms 0.0044 dJy_rms 5.2 dM_rms 237.23 dA_mean -0.0012 14s
+Q proj 256 sr steps 1950 theta_rms 0.0042 dJy_rms 15.4 dM_rms 190.68 dA_mean -0.0011 13s
+Q proj 1 rne steps 1950 theta_rms 0.0051 dJy_rms 1.6 dM_rms 337.52 dA_mean -0.0013 14s
+Q std 0 None steps 1950 theta_rms 0.1968 dJy_rms 435.86 dM_rms 1130.79 dA_mean -0.0139 9s
+Q std 1 sr steps 1950 theta_rms 0.0354 dJy_rms 0.66 dM_rms 1201.23 dA_mean -0.0154 10s
+Q std 16 sr steps 1950 theta_rms 0.0276 dJy_rms 29.86 dM_rms 1372.43 dA_mean -0.0239 9s
+Q std 256 sr steps 1950 theta_rms 0.0576 dJy_rms 123.33 dM_rms 1129.05 dA_mean -0.0116 9s
+Q std 1 rne steps 1950 theta_rms 0.0455 dJy_rms 7.42 dM_rms 863.3 dA_mean -0.0465 10s
+R std theta_rms 0.4534 pred_traj 0.2474 pred_once 0.1968 [(0.0, 1.12), (0.1, 1.43), (0.2, 1.55), (0.4, 2.27), (0.6, 2.1), (0.8, 2.4), (1.0, 2.76)] 10s
+R proj theta_rms 0.057 pred_traj 0.0558 pred_once 0.0559 [(0.0, 1.05), (0.1, 1.14), (0.2, 0.81), (0.4, 1.04), (0.6, 1.06), (0.8, 1.05), (1.0, 0.91)] 12s
