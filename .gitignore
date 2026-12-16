@@ -5,4 +5,5 @@ __pycache__/
 results_sweep.log
 results/ceiling*.jsonl
 results/plan/
-raw/
+raw/*
+!raw/k3_an.txt

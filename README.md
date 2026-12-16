@@ -9,6 +9,8 @@ It holds everything the article's Data availability statement promises: the CPU 
 Boltzmann method in which every arithmetic operation is rounded to FP16, BF16, FP32 or FP64; the drivers that made
 every run; the records of every run; the scripts that generate every number and figure of the article; and the dated
 records of the predictions and criteria set before the runs, with every verdict, including those that failed.
+The code is under the MIT License and the records, notes and data under CC BY 4.0 (see "Licenses and third-party
+material" below).
 
 The manuscript sources are not included. This is a snapshot without history of version **v24.1.79** of the
 manuscript, exported from commit `fd1081eb4e0f903db76ab0951594ba041dd9b566` of the development repository (see `SNAPSHOT.md`). The development history, with the commits that
@@ -123,11 +125,17 @@ committed before its runs; the verdicts were then computed by the registered ana
 The dates in the registrations are those the notes state; the commits they cite are commits of the private
 development archive.
 
-## Third-party material and licenses
+## Licenses and third-party material
 
-- Code (`src/`, `scripts/`, `paper/scripts/`, `tests/`, `artifact/`): MIT, see `LICENSE`.
-- Records, data and notes (`results/`, `paper/data/`, `paper/*_numbers.tex`, `notes/`, `docs/`, `raw/`): CC BY 4.0,
-  see `LICENSE-data.md`.
-- `scripts/v24_runs.py` transcribes the FP16C conversion of Lehmann et al. (CC BY 4.0); see `THIRD_PARTY.md`.
+This repository is under two licenses:
+
+- **Code: MIT License** (`LICENSE`). The code is `src/`, `scripts/`, `paper/scripts/`, `tests/` and `artifact/`.
+- **Records, notes and data: CC BY 4.0** (`LICENSE-data.md`). These are the run records and analysis outputs
+  (`results/`, `raw/`), the generated number files and data (`paper/*_numbers.tex`, the `paper/*.tex` tables,
+  `paper/data/`), the notes (`notes/`) and the documentation (`README.md`, `docs/`, `paper/README.md`).
+
+Third-party material: parts of `scripts/v24_runs.py` (the FP16C conversion of Lehmann et al.) are transcribed from a
+publication distributed under CC BY 4.0; `THIRD_PARTY.md` gives the source, the changes and the licenses of the
+dependencies.
 
 Cite this archive with `CITATION.cff`.
