@@ -2,7 +2,8 @@
 
 This repository accompanies the article
 
-> Yuta Hasegawa, *Roundoff in a lattice Boltzmann method in 16-bit arithmetic*, manuscript, not yet submitted.
+> Yuta Hasegawa, *Roundoff in a lattice Boltzmann method in 16-bit arithmetic*, submitted to Physical Review E.
+> arXiv: [arXiv:2612.27508](https://arxiv.org/abs/2612.27508).
 
 DOI of this archive (version v24.1.79): [10.5281/zenodo.25280973](https://doi.org/10.5281/zenodo.25280973).
 
@@ -13,10 +14,11 @@ records of the predictions and criteria set before the runs, with every verdict,
 The code is under the MIT License and the records, notes and data under CC BY 4.0 (see "Licenses and third-party
 material" below).
 
-The manuscript sources are not included. This is a snapshot without history of version **v24.1.79** of the
-manuscript, exported from commit `fd1081eb4e0f903db76ab0951594ba041dd9b566` of the development repository (see `SNAPSHOT.md`). The development history, with the commits that
+The manuscript sources are not included. This is a snapshot without history of version **v24.1.80** of the
+manuscript, exported from commit `97c38c0ac0765c27226114bb8c4c60c8eadacaaa` of the development repository (see `SNAPSHOT.md`). The development history, with the commits that
 fixed each registration before its runs, is kept in a private archive and is available from the author upon
-reasonable request.
+reasonable request. The archived release (tag v24.1.79, DOI 10.5281/zenodo.25280973) has the same records, data and scripts;
+later commits on main update only the citation metadata.
 
 ## Files named in the notes but not in this snapshot
 
@@ -144,3 +146,28 @@ dependencies.
 Please cite the article and this archive. `CITATION.cff` gives both (GitHub's "Cite this repository" reads it):
 the article as the preferred citation, and the archive as software with its DOI
 [10.5281/zenodo.25280973](https://doi.org/10.5281/zenodo.25280973).
+
+## BibTeX
+
+```bibtex
+@misc{hasegawa2026roundoff,
+  author        = {Hasegawa, Yuta},
+  title         = {{Roundoff} in a lattice {Boltzmann} method in 16-bit arithmetic},
+  year          = 2026,
+  eprint        = {2612.27508},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.comp-ph},
+  doi           = {10.48550/arXiv.2612.27508},
+  note          = {submitted to Physical Review E},
+}
+
+@software{hasegawa2026lbmlp,
+  author    = {Hasegawa, Yuta},
+  title     = {lbm-lp: records, emulator and scripts of ``{Roundoff} in a lattice {Boltzmann} method in 16-bit arithmetic''},
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {v24.1.79},
+  doi       = {10.5281/zenodo.25280973},
+  url       = {https://doi.org/10.5281/zenodo.25280973}
+}
+```

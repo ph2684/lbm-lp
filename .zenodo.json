@@ -12,7 +12,8 @@
   "language": "eng",
   "keywords": ["lattice Boltzmann method", "half precision", "bfloat16", "stochastic rounding", "roundoff error"],
   "related_identifiers": [
+    {"identifier": "arXiv:2612.27508", "relation": "isSupplementTo", "scheme": "arxiv", "resource_type": "publication-preprint"},
     {"identifier": "https://github.com/ph2684/lbm-lp/tree/v24.1.79", "relation": "isIdenticalTo", "scheme": "url", "resource_type": "software"}
   ],
-  "notes": "Snapshot without history of the development repository at commit fd1081eb4e0f903db76ab0951594ba041dd9b566, manuscript version v24.1.79."
+  "notes": "Snapshot without history of the development repository at commit 97c38c0ac0765c27226114bb8c4c60c8eadacaaa, manuscript version v24.1.80."
 }

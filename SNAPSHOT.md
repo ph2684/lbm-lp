@@ -2,13 +2,15 @@
 
 Exported without history by `tools/make_public_snapshot.py` of the development repository (kept private).
 
-- Version: `v24.1.79` (the manuscript version, `\draftversion` of `paper/main.tex` at the source commit)
-- Source commit: `fd1081eb4e0f903db76ab0951594ba041dd9b566`
+- Version: `v24.1.80` (the manuscript version, `\draftversion` of `paper/main.tex` at the source commit)
+- Source commit: `97c38c0ac0765c27226114bb8c4c60c8eadacaaa`
+- Archived release: tag `v24.1.79`, DOI 10.5281/zenodo.25280973, with the same records, data and scripts; later commits on main
+  update only the citation metadata.
 - Records added from commits outside the source branch, each the head of a closed pull request whose records were
   not merged:
-  - v23 (`notes/v23-design.md`, `results/v23*`, `scripts/v23_*.py`): `{commit_v23}`
+  - v23 (`notes/v23-design.md`, `results/v23*`, `scripts/v23_*.py`): `d8c7e8586c4362dfbea35c4a07a681b0cda148b1`
   - D1Q3 probe (`notes/d1q3-probe*.md`, `results/d1q3*`, `scripts/d1q3_probe.py`, `tests/test_d1q3_exact.py`):
-    `{commit_d1q3}`
+    `741f3d5d19acb829122212abee677a07f4901bc3`
   - reference check of the v21 text (`notes/refcheck-v21.md`): `a868b5d0922fc94c87b54740defd2ab281e7590d`
 
 Left out: the manuscript sources and builds, the mock referee reports and the responses to them, outlines and claim

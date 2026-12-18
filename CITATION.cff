@@ -27,4 +27,5 @@ preferred-citation:
       given-names: Yuta
       affiliation: "Prometech Group, Inc., Hongo Daiichi Bldg. 8F, 3-34-3 Hongo, Bunkyo-ku, Tokyo 113-0033, Japan; Information Technology Center, The University of Tokyo, 2-11-16 Yayoi, Bunkyo-ku, Tokyo 113-8658, Japan"
       orcid: "https://orcid.org/0000-0002-4072-6311"
-  notes: "manuscript, not yet submitted"
+  notes: "submitted to Physical Review E"
+  identifiers: [{type: url, value: "https://arxiv.org/abs/2612.27508", description: "arXiv preprint"}]
